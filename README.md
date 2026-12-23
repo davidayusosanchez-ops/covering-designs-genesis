@@ -1,6 +1,6 @@
 # Covering designs C(v,k,t): new upper bounds (December 2026)
 
-Nineteen covering designs with fewer blocks than the [Covering Repository](https://www.coveringrepository.com) listed on 22 December 2026.
+Twenty-one covering designs with fewer blocks than the [Covering Repository](https://www.coveringrepository.com) listed when they were found, on 22 and 23 December 2026.
 
 A (v,k,t) covering design is a set of k-subsets (blocks) of {1, ..., v} such that every t-subset lies in at least one block.
 
@@ -35,9 +35,18 @@ A (v,k,t) covering design is a set of k-subsets (blocks) of {1, ..., v} such tha
 
 "Listed" is the value shown by the Covering Repository on 22 December 2026.
 
+## Third batch (found on 23 December 2026)
+
+| (v,k,t) | Listed | New | Group order | Point orbits |
+|---|---:|---:|---:|---|
+| (34,6,3) | 364 | 360 | 96 | 32+1+1 |
+| (42,5,3) | 1286 | 1271 | 205 | 41+1 |
+
+"Listed" is the value shown by the Covering Repository on 23 December 2026.
+
 ## Files
 
-- `coverings/first_batch/` and `coverings/second_batch/`: one file per covering, named `C{v}_{k}_{t}_{blocks}.txt`, with one block per line and points numbered from 1.
+- `coverings/first_batch/`, `coverings/second_batch/` and `coverings/third_batch/`: one file per covering, named `C{v}_{k}_{t}_{blocks}.txt`, with one block per line and points numbered from 1.
 - `groups.txt`: generators of a symmetry group of each covering. Each covering is a union of orbits of its group.
 - `check.py`: checks every covering, using only the Python standard library: `python3 check.py`
 - `lower_bound_32_5_3.md`: a short proof that C(32,5,3) >= 501, one more than the Schönheim bound.
@@ -48,11 +57,11 @@ For (29,5,3) and (35,5,3), a GitHub user claimed 399 and 713 blocks in October 2
 
 ## How they were found
 
-Each covering is a union of orbits of a prescribed permutation group, chosen by a weighted local search. In the second batch, the groups to try were ranked by a model trained on earlier search attempts. Some coverings were then improved by searching under smaller subgroups.
+Each covering is a union of orbits of a prescribed permutation group, chosen by a weighted local search. In the second batch, the groups to try were ranked by a model trained on earlier search attempts. Some coverings were then improved by searching under smaller subgroups. In the third batch, the groups come from finite geometries: subgroups of GL(n,q) and AGL(n,q) acting on points, lines or affine points, sometimes with fixed points added. This family extends an idea proposed by GPT.
 
 ## Credit
 
-David Ayuso (GÉNESIS project), with GPT and Claude. GPT found the covering for (32,5,3); Claude found the others.
+David Ayuso (GÉNESIS project), with GPT and Claude. GPT found the covering for (32,5,3) and wrote the generator behind the group of (42,5,3); Claude found the others.
 
 ## License
 
